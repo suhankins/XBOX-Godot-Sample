@@ -145,6 +145,7 @@ public:
             int64_t p_package_kind = static_cast<int64_t>(PACKAGE_KIND_CONTENT),
             int64_t p_scope = static_cast<int64_t>(ENUMERATION_SCOPE_THIS_AND_RELATED));
     Ref<XboxResult> get_current_process_package_identifier();
+    Ref<XboxResult> get_user_locale();
     Signal mount_package_async(const String &p_package_identifier);
     Signal load_resource_pack_async(const String &p_package_identifier, const String &p_pack_relative_path, bool p_replace_files = false, int64_t p_offset = 0);
     Array get_loaded_resource_packs() const;

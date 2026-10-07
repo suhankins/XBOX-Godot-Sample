@@ -874,6 +874,7 @@ The manager result handles should be copied into extension-owned data immediatel
 enumerate_packages(package_kind := XboxPackage.PACKAGE_KIND_CONTENT, scope := XboxPackage.ENUMERATION_SCOPE_THIS_AND_RELATED) -> XboxResult
 find_package_by_identifier(package_identifier: String, package_kind := XboxPackage.PACKAGE_KIND_CONTENT, scope := XboxPackage.ENUMERATION_SCOPE_THIS_AND_RELATED) -> XboxResult
 get_current_process_package_identifier() -> XboxResult
+get_user_locale() -> XboxResult
 mount_package_async(package_identifier: String) -> Signal
 load_resource_pack_async(package_identifier: String, pack_relative_path: String, replace_files := false, offset := 0) -> Signal
 get_loaded_resource_packs() -> Array
@@ -892,6 +893,7 @@ get_install_progress(package_identifier: String) -> XboxResult
 | --- | --- | --- |
 | `enumerate_packages()` / `find_package_by_identifier()` | `XPackageEnumeratePackages`, `XPackageDetails` | Enumerates game/content packages and maps stable package dictionaries. |
 | `get_current_process_package_identifier()` | `XPackageGetCurrentProcessPackageIdentifier` | Returns current process package identity for diagnostics and follow-up package operations. |
+| `get_user_locale()` | `XPackageGetUserLocale` | Returns the manifest-declared locale closest to the user's locale (exact match, then same language, then first `Resources` entry), limited to installed language chunks. `data` is a locale `String`. It is empty when the manifest declares no languages. Failures return `package_locale_unavailable`. |
 | `mount_package_async()` | `XPackageMountWithUiAsync`, `XPackageMountWithUiResult`, `XPackageGetMountPathSize`, `XPackageGetMountPath`, `XPackageCloseMountHandle` | Async mount flow integrated with the existing runtime queue/pending-signal model. |
 | `load_resource_pack_async()` | same mount APIs + `ProjectSettings.load_resource_pack` | Mounts package content, resolves package-relative `.pck`/`.zip`, and loads it into `res://` with retained mount lifetime. |
 | `get_install_progress()` | `XPackageCreateInstallationMonitor`, `XPackageGetInstallationProgress`, `XPackageCloseInstallationMonitorHandle` | Snapshots install progress for one package identifier. |

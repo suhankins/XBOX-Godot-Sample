@@ -392,6 +392,7 @@ void XboxPackage::_bind_methods() {
     ClassDB::bind_method(D_METHOD("enumerate_packages", "package_kind", "scope"), &XboxPackage::enumerate_packages, DEFVAL(static_cast<int64_t>(PACKAGE_KIND_CONTENT)), DEFVAL(static_cast<int64_t>(ENUMERATION_SCOPE_THIS_AND_RELATED)));
     ClassDB::bind_method(D_METHOD("find_package_by_identifier", "package_identifier", "package_kind", "scope"), &XboxPackage::find_package_by_identifier, DEFVAL(static_cast<int64_t>(PACKAGE_KIND_CONTENT)), DEFVAL(static_cast<int64_t>(ENUMERATION_SCOPE_THIS_AND_RELATED)));
     ClassDB::bind_method(D_METHOD("get_current_process_package_identifier"), &XboxPackage::get_current_process_package_identifier);
+    ClassDB::bind_method(D_METHOD("get_user_locale"), &XboxPackage::get_user_locale);
     ClassDB::bind_method(D_METHOD("mount_package_async", "package_identifier"), &XboxPackage::mount_package_async);
     ClassDB::bind_method(D_METHOD("load_resource_pack_async", "package_identifier", "pack_relative_path", "replace_files", "offset"), &XboxPackage::load_resource_pack_async, DEFVAL(false), DEFVAL(0));
     ClassDB::bind_method(D_METHOD("get_loaded_resource_packs"), &XboxPackage::get_loaded_resource_packs);
@@ -558,6 +559,24 @@ Ref<XboxResult> XboxPackage::get_current_process_package_identifier() {
     }
 
     return XboxResult::ok_result(identifier);
+}
+
+Ref<XboxResult> XboxPackage::get_user_locale() {
+    Ref<XboxResult> runtime_ready = _ensure_runtime_ready();
+    if (!runtime_ready->is_ok()) {
+        return runtime_ready;
+    }
+
+    char locale[LOCALE_NAME_MAX_LENGTH] = {};
+    HRESULT hr = XPackageGetUserLocale(ARRAYSIZE(locale), locale);
+    if (FAILED(hr)) {
+        return XboxResult::hresult_error(
+                hr,
+                "Failed to resolve a user locale supported by the current package.",
+                "package_locale_unavailable");
+    }
+
+    return XboxResult::ok_result(String::utf8(locale).strip_edges());
 }
 
 Signal XboxPackage::mount_package_async(const String &p_package_identifier) {

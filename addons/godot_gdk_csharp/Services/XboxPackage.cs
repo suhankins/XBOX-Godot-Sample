@@ -18,6 +18,9 @@ public sealed class XboxPackage : XboxServiceBase
     public XboxResult GetCurrentProcessPackageIdentifier() =>
         XboxResult.From(Call("get_current_process_package_identifier").AsGodotObject());
 
+    public XboxResult GetUserLocale() =>
+        XboxResult.From(Call("get_user_locale").AsGodotObject());
+
     public Task<XboxResult> MountPackageAsync(string packageIdentifier) =>
         CallResultAsync("mount_package_async", packageIdentifier);
 

@@ -454,6 +454,7 @@ Script-visible wrapper around a cached achievement.
 | `enumerate_packages(package_kind := XboxPackage.PACKAGE_KIND_CONTENT, scope := XboxPackage.ENUMERATION_SCOPE_THIS_AND_RELATED)` | `XboxResult` | Enumerate installed packages; `data` is an `Array` of package dictionaries |
 | `find_package_by_identifier(package_identifier, package_kind := XboxPackage.PACKAGE_KIND_CONTENT, scope := XboxPackage.ENUMERATION_SCOPE_THIS_AND_RELATED)` | `XboxResult` | Find one installed package by package identifier |
 | `get_current_process_package_identifier()` | `XboxResult` | Resolve package identity for the current process |
+| `get_user_locale()` | `XboxResult` | Closest locale to the user's that the package supports and has installed; `data` is a locale `String` such as `"en-US"` |
 | `mount_package_async(package_identifier)` | `Signal` | Mount package content and return `XboxPackageMount` in `XboxResult.data` |
 | `load_resource_pack_async(package_identifier, pack_relative_path, replace_files := false, offset := 0)` | `Signal` | Mount package content and load package-relative `.pck`/`.zip` into `res://` |
 | `get_loaded_resource_packs()` | `Array` | Return service-owned `XboxPackageResourcePack` metadata for loaded packs |

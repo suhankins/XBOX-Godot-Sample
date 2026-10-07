@@ -428,6 +428,7 @@ It currently exposes:
 - `enumerate_packages(package_kind, scope)`
 - `find_package_by_identifier(package_identifier, package_kind, scope)`
 - `get_current_process_package_identifier()`
+- `get_user_locale()`
 - `mount_package_async(package_identifier)`
 - `load_resource_pack_async(package_identifier, pack_relative_path, replace_files, offset)`
 - `get_loaded_resource_packs()`

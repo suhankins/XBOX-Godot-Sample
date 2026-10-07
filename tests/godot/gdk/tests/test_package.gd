@@ -29,6 +29,7 @@ func test_package_surface_and_validation_paths() -> void:
 		"enumerate_packages",
 		"find_package_by_identifier",
 		"get_current_process_package_identifier",
+		"get_user_locale",
 		"mount_package_async",
 		"load_resource_pack_async",
 		"get_loaded_resource_packs",
@@ -177,6 +178,14 @@ func test_package_runtime_metadata_and_missing_packages() -> void:
 			assert_true(identifier_result.data is String and String(identifier_result.data).length() > 0, "current process package identifier is non-empty when available")
 		else:
 			assert_eq(identifier_result.code, "package_identifier_unavailable", "unpackaged/current-process identifier failures use explicit error code")
+
+	var locale_result = package_service.get_user_locale()
+	assert_not_null(locale_result, "get_user_locale() returns XboxResult")
+	if locale_result != null:
+		if locale_result.ok:
+			assert_true(locale_result.data is String, "get_user_locale() data is a locale String (empty when the manifest declares no languages)")
+		else:
+			assert_eq(locale_result.code, "package_locale_unavailable", "get_user_locale() failures use explicit error code")
 
 
 func test_optional_live_dlc_resource_pack_and_loose_file() -> void:

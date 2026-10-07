@@ -32,6 +32,12 @@
 				Returns the current process package identifier in [code]XboxResult.data[/code]. Returns [code]package_identifier_unavailable[/code] when the title is not running from a registered package or loose layout.
 			</description>
 		</method>
+		<method name="get_user_locale">
+			<return type="XboxResult" />
+			<description>
+				Returns the locale the title should load resources for in [code]XboxResult.data[/code] as a BCP-47 [String] (for example [code]"en-US"[/code]). This wraps [code]XPackageGetUserLocale[/code], which matches the user's locale against the languages declared in [code]MicrosoftGame.config[/code]. It returns an exact match, otherwise a same-language locale from the manifest, otherwise the first locale listed in [code]Resources[/code]. When Intelligent Delivery leaves some language chunks uninstalled, the closest installed locale is returned. [code]data[/code] can be an empty string when the manifest declares no languages. Use [method OS.get_locale] if you need the raw system locale instead. Returns [code]package_locale_unavailable[/code] when no acceptable match is available. Do not call this on a time-sensitive thread.
+			</description>
+		</method>
 		<method name="mount_package_async">
 			<return type="Signal" />
 			<param index="0" name="package_identifier" type="String" />
